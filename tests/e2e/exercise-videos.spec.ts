@@ -65,10 +65,17 @@ test("техника и видео доступны в тренировке, о�
     .getByRole("button", { name: "Начать тренировку", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Видео и техника", exact: true })
+    .getByRole("button", { name: "Техника упражнения", exact: true })
     .first()
     .click();
   const dialog = page.getByRole("dialog");
+  const exerciseName = await dialog
+    .getByRole("heading", { level: 2 })
+    .innerText();
+  await expect(dialog.locator("iframe")).toHaveAttribute(
+    "title",
+    `Видео: ${exerciseName}`,
+  );
   await expect(
     dialog.getByRole("heading", { name: "Техника", exact: true }),
   ).toBeVisible();
@@ -85,7 +92,5 @@ test("техника и видео доступны в тренировке, о�
   ).toBeVisible();
   await expect(dialog.locator("iframe")).toHaveCount(0);
   await context.setOffline(false);
-  await expect(
-    dialog.getByRole("button", { name: /Смотреть видео техники/ }),
-  ).toBeEnabled();
+  await expect(dialog.locator("iframe")).toBeVisible();
 });

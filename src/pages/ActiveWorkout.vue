@@ -557,7 +557,12 @@ async function finish() {
     <p>Выбери тренировку в своей программе.</p>
     <RouterLink to="/workouts" class="button primary">К тренировкам</RouterLink>
   </div>
-  <ExerciseInfo v-if="detail" :exercise="detail" @close="detail = null" /><Modal
+  <ExerciseInfo
+    v-if="detail"
+    :exercise="detail"
+    show-player
+    @close="detail = null"
+  /><Modal
     v-if="picker !== null"
     title="Выбери упражнение"
     @close="picker = null"

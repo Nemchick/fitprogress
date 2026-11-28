@@ -8,14 +8,15 @@ import {
   videoEmbedUrl,
   videoDuration,
 } from "../entities/exerciseVideos";
-const props = defineProps<{ exercise: Exercise }>();
+const props = defineProps<{ exercise: Exercise; showPlayer?: boolean }>();
 const video = computed(() => getExerciseVideo(props.exercise));
-const opened = ref(false),
+const requested = ref(false),
   online = ref(navigator.onLine);
+const opened = computed(() => props.showPlayer || requested.value);
 const connection = () => (online.value = navigator.onLine);
 watch(
   () => props.exercise.id,
-  () => (opened.value = false),
+  () => (requested.value = false),
 );
 onMounted(() => {
   window.addEventListener("online", connection);
@@ -50,7 +51,7 @@ onUnmounted(() => {
         v-else
         class="video-cover"
         :disabled="!online"
-        @click="opened = true"
+        @click="requested = true"
       >
         <Dumbbell
           class="video-cover-art"
@@ -84,8 +85,7 @@ onUnmounted(() => {
         opened && online
           ? "Если плеер не запускается, открой ролик на YouTube. "
           : ""
-      }}Подсказки на русском — ниже. Видео загружается из YouTube по нажатию и
-      доступно онлайн.
+      }}Подсказки на русском — ниже. Для просмотра видео нужен интернет.
     </p>
   </section>
   <div v-else class="exercise-illustration">

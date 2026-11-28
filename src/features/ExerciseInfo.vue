@@ -5,7 +5,7 @@ import type { Exercise } from "../entities/model";
 import { useFit } from "../app/store";
 import { recommend, volume } from "../services/calculations";
 import Modal from "../shared/Modal.vue";
-const props = defineProps<{ exercise: Exercise }>();
+const props = defineProps<{ exercise: Exercise; showPlayer?: boolean }>();
 defineEmits<{ close: [] }>();
 const fit = useFit();
 const past = computed(() =>
@@ -18,7 +18,7 @@ const past = computed(() =>
 </script>
 <template>
   <Modal :title="exercise.name" @close="$emit('close')"
-    ><ExerciseVideo :exercise="exercise" />
+    ><ExerciseVideo :exercise="exercise" :show-player="showPlayer" />
     <div class="chips">
       <span>{{ exercise.muscle }}</span><span>{{ exercise.equipment }}</span
       ><span>{{ exercise.difficulty }}</span>
