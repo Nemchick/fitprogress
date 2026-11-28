@@ -227,6 +227,9 @@ async function finish() {
         Вес указывается для одной гантели; объём учитывает две.
       </p>
       <div class="exercise-tools">
+        <button class="text-link" @click="detail = e.exercise">
+          <Play :size="16" />Видео и техника
+        </button>
         <button
           class="text-link"
           :disabled="!previous(e)"

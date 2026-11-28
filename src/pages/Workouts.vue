@@ -269,6 +269,9 @@ async function saveHistory() {
           <small class="eyebrow">{{ e.muscle }}</small>
           <h3>{{ e.name }}</h3>
           <p>{{ e.equipment }} · {{ e.difficulty }}</p>
+          <span class="library-video-label"
+            ><Play :size="14" />Видео и техника</span
+          >
         </div>
       </button>
     </div>

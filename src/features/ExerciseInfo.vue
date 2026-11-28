@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { Dumbbell } from "lucide-vue-next";
+import ExerciseVideo from "./ExerciseVideo.vue";
 import type { Exercise } from "../entities/model";
 import { useFit } from "../app/store";
 import { recommend, volume } from "../services/calculations";
@@ -18,11 +18,7 @@ const past = computed(() =>
 </script>
 <template>
   <Modal :title="exercise.name" @close="$emit('close')"
-    ><div class="exercise-illustration">
-      <Dumbbell :size="78" :stroke-width="1" /><span>{{
-        exercise.muscle
-      }}</span>
-    </div>
+    ><ExerciseVideo :exercise="exercise" />
     <div class="chips">
       <span>{{ exercise.muscle }}</span><span>{{ exercise.equipment }}</span
       ><span>{{ exercise.difficulty }}</span>

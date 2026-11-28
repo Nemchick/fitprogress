@@ -2483,3 +2483,120 @@ details label {
 .tiny-note {
   font-size: 14px;
 }
+.exercise-video {
+  margin: 20px 0 24px;
+}
+.exercise-video > .section-title {
+  margin-bottom: 14px;
+}
+.exercise-video h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.video-duration {
+  font-size: 14px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.video-screen {
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #10140d;
+  border: 1px solid var(--border);
+}
+.video-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border: 0;
+}
+.video-cover {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  position: relative;
+  padding: 25px 20px;
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 75% 30%, #c5f27720, transparent 70%), #1c2517;
+  color: #edf3e6;
+}
+.video-cover:disabled {
+  opacity: 1;
+  color: #b0b7a6;
+}
+.video-cover strong {
+  font-size: 17px;
+  font-weight: 500;
+  position: relative;
+}
+.video-cover > span:last-child {
+  font-size: 13px;
+  color: #aebc9d;
+  position: relative;
+}
+.video-cover-art {
+  position: absolute;
+  right: 8%;
+  top: 15%;
+  transform: rotate(-25deg);
+  color: #c5f27718;
+  z-index: -1;
+}
+.video-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  background: #c5f277;
+  color: #17210c;
+}
+.video-cover:disabled .video-play {
+  background: #38432d;
+  color: #b0b7a6;
+}
+.video-source {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.video-source a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  min-height: 40px;
+}
+.exercise-video > .tiny-note {
+  font-size: 13px;
+  margin-top: 9px;
+  line-height: 1.7;
+}
+.library-video-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 9px;
+}
